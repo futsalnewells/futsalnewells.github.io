@@ -12,6 +12,12 @@ App del equipo que sale a buscar ingresos para el futsal de Newell's, con el lem
 - Se entra con una cuenta de Google. Todos ven lo mismo al instante.
 - Para instalarla en el celular: en Chrome, menú ⋮ → **Instalar app** (o **Agregar a la pantalla principal**). En iPhone, Safari → Compartir → **Agregar a inicio**.
 
+## Modo invitado
+
+En la pantalla de entrada también está **Entrar como invitado**, sin cuenta. El invitado ve solo **Espacios** (estadio 3D, camisetas y redes), sin precios y sin las marcas cargadas: los lugares tomados aparecen como **Reservado**. Arma su propuesta y, al tocar **Avanzar**, deja la empresa (obligatoria) y un mail y/o WhatsApp. Su propuesta llega a **Carpeta** como **No leída**, con su contacto, para que un comercial se la mande.
+
+Lo que ve el invitado se actualiza solo cada vez que alguien del equipo usa la app (documento `publico/espacios`, sin nombres, logos ni precios).
+
 ## Quién entra
 
 - Administra **facu.ysasa@gmail.com**.
@@ -32,6 +38,7 @@ La primera vez que entra quien administra, la app ofrece **importar los datos**:
 - `empresas/*` y `carpetas/*`: un documento por empresa y por carpeta, para que varios carguen a la vez sin pisarse.
 - `colaboradores/*`, `fotos/*` y `actividad/*`.
 - `miembros/*`: los Gmail con acceso (solo los ve y cambia quien administra).
+- `publico/espacios`: lo que ve el invitado. `solicitudes/*`: las propuestas de invitados hasta que la app del equipo las pasa a Carpeta.
 
 Cada documento guarda su contenido como texto en el campo `j`.
 
@@ -48,6 +55,17 @@ service cloud.firestore {
       allow get: if member();
       allow list, create, update, delete: if owner();
     }
+    match /publico/{doc} {
+      allow get: if true;
+    }
+    match /solicitudes/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['j', 'ts', 'uid', 'leido'])
+        && request.resource.data.j is string && request.resource.data.j.size() < 450000
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.leido == false
+        && request.resource.data.ts is int;
+    }
     match /{coll}/{doc} {
       allow read, write: if coll != 'miembros' && member();
     }
@@ -55,4 +73,4 @@ service cloud.firestore {
 }
 ```
 
-`js/config.js` tiene la configuración web de Firebase: no es secreta, la seguridad la dan el ingreso con Google y estas reglas.
+`js/config.js` tiene la configuración web de Firebase: no es secreta, la seguridad la dan el ingreso con Google, el ingreso anónimo para invitados y estas reglas.
