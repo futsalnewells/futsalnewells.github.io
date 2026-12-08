@@ -50,6 +50,7 @@ function unitTip(sid, u, k) {
 }
 function unitLabel(u, short) {
   if (!u || u.st === 'av') return 'Libre';
+  if (GUEST && u.st !== 'me') return 'Reservado';
   return esc(short ? initials(u.who) : u.who);
 }
 /* imagen de la empresa sobre un cartel, bandera o palco */
