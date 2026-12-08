@@ -31,3 +31,10 @@ p.acc{margin:8px 0 0}
 .madd input{min-height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--p3);color:var(--ink);padding:0 12px;font:inherit}
 @media (max-width:620px){.madd{grid-template-columns:1fr}}
 .nimp{width:100%;font:12px/1.35 ui-monospace,monospace;background:#0b0b0d;color:#d8d6d0;border:1px solid var(--line2);border-radius:10px;padding:10px;resize:vertical}
+/* modo invitado: solo Espacios */
+body.guest .tab[data-tab=avance],body.guest .tab[data-tab=carpeta]{display:none}
+.gor{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--mute);font-size:13px}
+.gor::before,.gor::after{content:"";flex:1;height:1px;background:var(--line2)}
+.gform .req{color:var(--red)}
+.gspot{display:block;width:100%;border-radius:12px;margin:0 0 12px}
+.lemaok{margin:14px 0 0;font:800 22px/1 var(--f1);letter-spacing:.02em;text-transform:uppercase;color:var(--red)}

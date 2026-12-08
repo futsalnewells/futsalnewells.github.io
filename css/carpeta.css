@@ -141,3 +141,6 @@
 .cdoc .rcol .d{margin:8px 0 0;font:400 18px/1.35 var(--text);color:var(--tx2)}
 .cdoc .cslot.dk{background:#141417}
 .clg.dk{background:#141417}
+.cunread{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 8px;border-radius:999px;background:var(--red);color:#fff;font:800 11px/1 var(--f1);letter-spacing:.05em;text-transform:uppercase;font-style:normal}
+.cnew-note{margin:0 0 12px;color:var(--mute);font-size:14px}.cnew-note .cunread{margin:0 6px 0 0}
+.csol{display:grid;gap:4px;padding:14px 16px;margin-bottom:14px;border-left:3px solid var(--red)}.csol span{font-size:15px}.csol a{color:var(--ink);text-decoration:underline}.csol small{color:var(--mute)}
