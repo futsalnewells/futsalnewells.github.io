@@ -230,7 +230,9 @@ function norm(raw) {
   o.pemp = {name: String(pe.name || '').slice(0, 80), logo: imgRef(pe.logo), cartel: imgRef(pe.cartel), did: String(pe.did || '')};
   o.carps = (Array.isArray(d.carps) ? d.carps : []).filter(c => c && c.id).slice(0, 200).map(c => ({id: String(c.id), ts: +c.ts || Date.now(), emp: String(c.emp || '').slice(0, 80), logo: imgRef(c.logo), quien: String(c.quien || '').slice(0, 40), did: String(c.did || ''),
     props: (Array.isArray(c.props) ? c.props : []).slice(0, 8).map((q, i) => ({name: String(q.name || 'Propuesta ' + (i + 1)).slice(0, 40), items: cleanItems(q.items, known), precio: Math.max(0, intOr(q.precio, 0)), lvl: NIV_IDS.has(q.lvl) ? q.lvl : ''})),
-    opt: {precios: !!(c.opt && c.opt.precios), redes: !!(c.opt && c.opt.redes), familias: !!(c.opt && c.opt.familias), corta: !!(c.opt && c.opt.corta), todos: !!(c.opt && c.opt.todos), niveles: !!(c.opt && c.opt.niveles)}}));
+    opt: {precios: !!(c.opt && c.opt.precios), redes: !!(c.opt && c.opt.redes), familias: !!(c.opt && c.opt.familias), corta: !!(c.opt && c.opt.corta), todos: !!(c.opt && c.opt.todos), niveles: !!(c.opt && c.opt.niveles)},
+    src: c.src === 'invitado' ? 'invitado' : '', leido: c.src === 'invitado' ? c.leido === true : true,
+    contacto: c.contacto && typeof c.contacto === 'object' ? {nombre: String(c.contacto.nombre || '').slice(0, 60), mail: String(c.contacto.mail || '').slice(0, 120), wa: String(c.contacto.wa || '').slice(0, 40)} : null}));
   const cl = d.clogo && typeof d.clogo === 'object' ? d.clogo : {};
   o.clogo = {nob: imgRef(cl.nob), afa: imgRef(cl.afa)};
   o.photos = {};
@@ -467,11 +469,13 @@ function toast(msg, btn, fn) {
 function setSync(t, ok) { const s = $('#sync'); if (s) { s.textContent = t; s.style.color = ok ? '#d8d6d0' : ''; } }
 
 /* ===== persistencia ===== */
+/* modo invitado (app del equipo): solo Espacios, sin marcas ni precios; guarda aparte */
+let GUEST = false;
 const KEY3 = 'nob-futsal-plan-v3', KEY2 = 'nob-futsal-plan-v2', KEY1 = 'nob-futsal-simulador-2027', KEYF = 'nob-futsal-carpetas', KEYP = 'nob-futsal-fotos', DOC = 'plan/estado';
 let lsOk = true, ref = null, DB = null, ASSETS = null, writing = false, again = false, tmr = 0, ro = false;
 const lsGet = k => { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { lsOk = false; return null; } };
 const lsPut = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); return true; } catch (e) { lsOk = false; return false; } };
-function save() { S.savedAt = Date.now(); lsPut(KEY3, S); if (window.NUBE && NUBE.on) { NUBE.touch(); return; } clearTimeout(tmr); tmr = setTimeout(flush, 900); if (ref && !ro) setSync('Guardando…'); }
+function save() { S.savedAt = Date.now(); lsPut(GUEST ? 'nob-futsal-invitado' : KEY3, S); if (window.NUBE && NUBE.on) { NUBE.touch(); return; } clearTimeout(tmr); tmr = setTimeout(flush, 900); if (ref && !ro) setSync('Guardando…'); }
 async function flush() {
   tmr = 0;
   if (!ref || ro) { setSync(ro ? 'Solo lectura' : lsOk ? 'Guardado en este navegador' : 'Sin guardar'); return; }

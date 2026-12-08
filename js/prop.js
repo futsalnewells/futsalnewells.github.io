@@ -83,6 +83,7 @@ function pulse() { if (!UI.drawer) { UI.drawer = true; renderSpc(); } const d = 
 /* ficha de un espacio ocupado: quién lo tiene y cómo se ve */
 function openSpot(sid, k) {
   const u = (UN[sid] || [])[k], src = photoSrc(sid), d = u && S.deals.find(x => x.id === u.deal);
+  if (GUEST) { openModal(`<div class="mh"><h3>${esc(mName(sid))}</h3><button class="x" data-act="closeModal" aria-label="Cerrar">×</button></div><div class="mb">${src ? `<img class="gspot" src="${esc(src)}" alt="">` : ''}<p><b>Reservado.</b> Este lugar ya está tomado: elegí otro libre.</p><p class="hint">${esc(mDet(sid))}</p></div>`); return; }
   const img = unitImg(u, sid);
   openModal(`<div class="mh"><h3>${esc(mName(sid))}${(SP[sid].cap || 0) > 1 ? ' ' + (k + 1) : ''}</h3><button class="x" data-act="closeModal" aria-label="Cerrar">×</button></div>
 <div class="spot"><figure>${src ? `<img src="${esc(src)}" alt="">` : ''}<figcaption>Foto real, editada para mostrar el espacio</figcaption></figure>
@@ -96,7 +97,7 @@ ${img ? `<div class="spimg${img === u.logo && lightLogo(img) ? ' dk' : ''}"><img
 function chipHTML(sid, k, i) {
   const src = photoSrc(sid), u = (UN[sid] || [])[k], taken = u && (u.st === 'cl' || u.st === 'rs');
   const many = (SP[sid].cap || 0) > 1 || SP[sid].cap == null;
-  return `<li class="pch${taken ? ' taken' : ''}" draggable="true" data-pi="${i}" data-sid="${esc(sid)}" data-k="${k}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<i></i>'}<span>${esc(mName(sid))}${many ? ` <small>${k + 1}</small>` : ''}${taken ? `<em>Ya lo tiene ${esc(u.who)}</em>` : ''}</span>${S.props.length > 1 ? `<button class="ib mv" data-act="pmv" aria-label="Mover a otra propuesta" title="Mover a otra propuesta">⇄</button>` : ''}<button class="ib" data-act="prm" aria-label="Sacar ${esc(mName(sid))}">×</button></li>`;
+  return `<li class="pch${taken ? ' taken' : ''}" draggable="true" data-pi="${i}" data-sid="${esc(sid)}" data-k="${k}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<i></i>'}<span>${esc(mName(sid))}${many ? ` <small>${k + 1}</small>` : ''}${taken ? `<em>${GUEST ? 'Reservado' : 'Ya lo tiene ' + esc(u.who)}</em>` : ''}</span>${S.props.length > 1 ? `<button class="ib mv" data-act="pmv" aria-label="Mover a otra propuesta" title="Mover a otra propuesta">⇄</button>` : ''}<button class="ib" data-act="prm" aria-label="Sacar ${esc(mName(sid))}">×</button></li>`;
 }
 function drawerHTML() {
   const de = UI.dealEdit;
@@ -170,6 +171,7 @@ ACT.desave = () => {
 /* --- avanzar: la carpeta con las propuestas --- */
 ACT.pgo = () => {
   if (UI.sheet) ACT.pdclose();
+  if (GUEST) { if (window.NUBE && NUBE.guestAsk) NUBE.guestAsk(); return; }
   const ps = S.props.filter(P => propCount(P));
   if (!ps.length) return;
   const ce = UI.carpEdit && carOf(UI.carpEdit), prv = P => { const q = ce && ce.props.find(x => x.name === P.name); return q && q.precio ? nf.format(q.precio) : ''; };
@@ -245,6 +247,7 @@ function rbtn(sid, label) {
 function phonesHTML() {
   UI.rc = UI.rc || {};
   return `<div class="redes3">${RFMT.map(f => {
+    if (GUEST) { const m = f.sl.filter(sl => sl.slot); if (m.length) f = {...f, sl: m}; }
     const i = Math.min(UI.rc[f.k] || 0, f.sl.length - 1), on = f.sids.some(([sid]) => (UN[sid] || []).some(u => u.st === 'me'));
     const slides = f.sl.map(sl => `<div class="rsl"><img class="rbg" src="${sl.src}" alt="" loading="lazy"><div class="rsw ${sl.w / sl.h > 0.8 ? 'fw' : 'fh'}" style="aspect-ratio:${sl.w}/${sl.h}"><img src="${sl.src}" alt="" loading="lazy">${rslot(sl)}${sl.play ? '<i class="rplay" aria-hidden="true"></i><i class="rbar" aria-hidden="true"></i>' : ''}</div></div>`).join('');
     return `<article class="rfmt${on ? ' on' : ''}" data-f="${f.k}"><div class="rhd"><span class="rtag">${f.tag}</span><h4>${f.t}</h4><p>${f.d}</p></div>
@@ -299,10 +302,10 @@ ACT.cbadd = el => {
 
 /* --- la vista Espacios --- */
 function renderSpc() {
-  if (UI.spc !== 'inventario') UI.spc = 'estadio';
+  if (UI.spc !== 'inventario' || GUEST) UI.spc = 'estadio';
   UN = spaceUnits(); markMine(UN); ROLE = byRole();
-  const vseg = `<div class="seg" role="group" aria-label="Vista"><button data-act="spcv" data-v="estadio" aria-pressed="${UI.spc === 'estadio'}">Estadio</button><button data-act="spcv" data-v="inventario" aria-pressed="${UI.spc === 'inventario'}">Inventario</button></div>`;
-  const leg = `<div class="eleg"><span><i class="lg l-av"></i>Libre</span><span><i class="lg l-cl"></i>Cerrado</span><span><i class="lg l-rs"></i>En negociación</span><span><i class="lg l-me"></i>En la propuesta</span></div>`;
+  const vseg = GUEST ? '' : `<div class="seg" role="group" aria-label="Vista"><button data-act="spcv" data-v="estadio" aria-pressed="${UI.spc === 'estadio'}">Estadio</button><button data-act="spcv" data-v="inventario" aria-pressed="${UI.spc === 'inventario'}">Inventario</button></div>`;
+  const leg = GUEST ? `<div class="eleg"><span><i class="lg l-av"></i>Libre</span><span><i class="lg l-rs"></i>Reservado</span><span><i class="lg l-me"></i>En tu propuesta</span></div>` : `<div class="eleg"><span><i class="lg l-av"></i>Libre</span><span><i class="lg l-cl"></i>Cerrado</span><span><i class="lg l-rs"></i>En negociación</span><span><i class="lg l-me"></i>En la propuesta</span></div>`;
   if (UI.spc === 'inventario') { $('#v-espacios').innerHTML = `<section class="ebar">${vseg}<p class="hint ebh">Cada espacio con sus lugares y quién los tiene.</p></section>${invHTML()}`; return; }
   const pv = Object.entries(PRESETS).map(([k, [n]]) => `<button class="pv" data-act="cpre" data-v="${k}" aria-pressed="false">${n}</button>`).join('');
   if (UI.drawer == null) UI.drawer = S.props.some(P => propCount(P)) || !!UI.dealEdit || !!UI.carpEdit;

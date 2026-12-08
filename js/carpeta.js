@@ -150,10 +150,11 @@ function carPages(c) {
 
 /* ---------- pantalla ---------- */
 function cRow(c) {
-  return `<div class="crow panel"><button class="cmain" data-act="copen" data-id="${c.id}">${c.logo ? `<img class="clg${lightLogo(carLogo(c.logo) || c.logo) ? ' dk' : ''}" src="${cesc(carLogo(c.logo) || c.logo)}" alt="">` : `<span class="clg ini" aria-hidden="true">${cesc(initials(c.emp || '?'))}</span>`}<span class="cn"><b>${cesc(c.emp || 'Sin nombre')}</b><small>${cesc(preciosTxt(c))}</small></span><span class="cq">${c.quien ? 'La acerca ' + cesc(c.quien) : ''}<small>${fdate(c.ts)}</small></span></button><button class="btn sm" data-act="cpdf" data-id="${c.id}">Descargar PDF</button></div>`;
+  return `<div class="crow panel"><button class="cmain" data-act="copen" data-id="${c.id}">${c.logo ? `<img class="clg${lightLogo(carLogo(c.logo) || c.logo) ? ' dk' : ''}" src="${cesc(carLogo(c.logo) || c.logo)}" alt="">` : `<span class="clg ini" aria-hidden="true">${cesc(initials(c.emp || '?'))}</span>`}<span class="cn"><b>${cesc(c.emp || 'Sin nombre')}${c.src === 'invitado' && !c.leido ? ' <em class="cunread">No leído</em>' : ''}</b><small>${c.src === 'invitado' ? 'Pedida por la app' + (c.contacto ? ' · ' + cesc([c.contacto.mail, c.contacto.wa].filter(Boolean).join(' · ')) : '') : cesc(preciosTxt(c))}</small></span><span class="cq">${c.quien ? 'La acerca ' + cesc(c.quien) : ''}<small>${fdate(c.ts)}</small></span></button><button class="btn sm" data-act="cpdf" data-id="${c.id}">Descargar PDF</button></div>`;
 }
 function carListHTML() {
   return `<section class="ctop"><div><h2 class="ctit">Carpetas</h2><p class="hint">Las que armás en Espacios con <b>Avanzar</b> quedan guardadas acá. Abrí una para cambiarla o bajarla en PDF.</p></div><button class="btn red cnew" data-act="cnew"><span aria-hidden="true">+</span> Nueva carpeta</button></section>
+${S.carps.some(c => c.src === 'invitado' && !c.leido) ? `<p class="cnew-note"><em class="cunread">${nf.format(S.carps.filter(c => c.src === 'invitado' && !c.leido).length)} sin leer</em> Propuestas pedidas desde la app por invitados.</p>` : ''}
 ${S.carps.length ? `<div class="clist">${S.carps.map(cRow).join('')}</div>` : '<div class="cempty panel"><b>Todavía no hay carpetas.</b><span>Tocá <b>Nueva carpeta</b>, o elegí espacios con la empresa en <b>Espacios</b> y después <b>Avanzar</b>.</span></div>'}`;
 }
 function cdz(act, v, label, k, rm) {
@@ -169,6 +170,7 @@ function cPropHTML(p, i) {
 }
 function carEdHTML(c) {
   return `<section class="cedtop"><button class="btn ghost" data-act="cback">← Todas las carpetas</button><span class="fgap"></span><button class="btn ghost" data-act="cdup">Duplicar</button><button class="btn ghost danger" data-act="cdel">Borrar</button><button class="btn red" data-act="cpdf" data-id="${c.id}">Descargar PDF</button></section>
+${c.src === 'invitado' && c.contacto ? `<div class="csol panel"><b>Propuesta pedida desde la app</b><span>${cesc(c.contacto.nombre || c.emp)}${c.contacto.mail ? ` · <a href="mailto:${cesc(c.contacto.mail)}">${cesc(c.contacto.mail)}</a>` : ''}${c.contacto.wa ? ` · <a href="https://wa.me/${cesc(c.contacto.wa.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener">WhatsApp ${cesc(c.contacto.wa)}</a>` : ''}</span><small>Mandale la carpeta en PDF por donde la pidió.</small></div>` : ''}
 <div class="ced"><form class="cform panel" onsubmit="return false" aria-label="Datos de la carpeta">
 <label class="fl">Empresa o familia<input data-in="cfld" data-k="emp" value="${cesc(c.emp)}" maxlength="80" placeholder="Va en la portada"></label>
 <div class="fl"><span>Logo de la empresa</span>${cdz('clogo', c.logo, 'Logo')}</div>
@@ -205,7 +207,7 @@ function renderCar() {
 RENDER.carpeta = renderCar;
 
 /* ---------- acciones ---------- */
-ACT.copen = el => { UI.carp = el.dataset.id; renderCar(); scrollTo(0, 0); };
+ACT.copen = el => { UI.carp = el.dataset.id; const c = carOf(UI.carp); if (c && c.src === 'invitado' && !c.leido) { c.leido = true; save(); } renderCar(); scrollTo(0, 0); };
 ACT.cback = () => { UI.carp = null; renderCar(); scrollTo(0, 0); };
 ACT.cdup = () => { const c = CUR(); if (!c) return; snap(); const d = JSON.parse(JSON.stringify(c)); d.id = uid('k'); d.ts = Date.now(); S.carps.unshift(d); UI.carp = d.id; save(); renderCar(); toast('Hiciste una copia de la carpeta'); };
 ACT.cdel = () => { const c = CUR(); if (!c) return; snap(); S.carps = S.carps.filter(x => x !== c); UI.carp = null; save(); renderCar(); toast(`Borraste la carpeta de ${c.emp || 'sin nombre'}`, 'Deshacer', undo); };

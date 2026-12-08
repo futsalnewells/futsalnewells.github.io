@@ -28,6 +28,7 @@ function unitTip(sid, u, k) {
   if (u && u.st === 'cl') sub = MKT() ? `Ya tiene sponsor: ${esc(u.who)}` : `Cerrado con ${esc(u.who)}`;
   else if (u && u.st === 'me') sub = 'En tu propuesta · tocá para verlo';
   else if (u && u.st === 'rs') sub = MKT() ? `Reservado · consultá con ${esc(u.who)}` : `Reservado: ${esc(u.dn || 'sin nombre')} · lo lleva ${esc(u.who)}`;
+  if (GUEST && u && (u.st === 'cl' || u.st === 'rs')) sub = 'Reservado';
   return `${t}<small>${sub}</small>`;
 }
 function unitLabel(u, short) {

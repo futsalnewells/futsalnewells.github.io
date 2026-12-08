@@ -61,6 +61,7 @@ function renderHead() {
 }
 function setTab(t, push) {
   if (!TABS.includes(t)) t = 'avance';
+  if (GUEST) t = 'espacios';
   if (UI.dealEdit && t !== 'espacios' && typeof endDealEdit === 'function') endDealEdit();
   if (UI.carpEdit && t !== 'espacios' && typeof endCarpEdit === 'function') endCarpEdit();
   const moved = UI.tab !== t; if (moved && typeof flushFolders === 'function') flushFolders(); UI.tab = t; closePop(); hideTip();
