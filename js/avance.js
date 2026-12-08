@@ -71,7 +71,7 @@ ${marks.length ? `<div class="avleg">${marks.map(m => `<span style="--c:${m.c}">
 function empCard(d) {
   const L = niv(d.lvl), cl = d.prob === 'cerrado';
   const monto = L && L.per === 'semestre' ? `${nf.format(d.cant)} × ${money(d.amount)} por semestre` : `${money(d.amount)} por mes`;
-  const logo = d.logo ? `<img class="elogo" src="${esc(d.logo)}" alt="">` : '';
+  const logo = d.logo ? `<img class="elogo${lightLogo(d.logo) ? ' dk' : ''}" src="${esc(d.logo)}" alt="">` : '';
   return `<button class="emp p-${d.prob}" data-act="empedit" data-id="${esc(d.id)}" style="--c:${PCOL[d.prob]}">${logo}
 <span class="en">${esc(d.name || 'Sin nombre')}</span>
 <span class="em">${cl ? '' : `<em class="pchip">${PROB_N[d.prob]}</em>`}${esc(L ? L.n : 'Sin nivel')} · ${monto}</span>

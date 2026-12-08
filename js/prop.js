@@ -233,7 +233,7 @@ function rslot(sl) {
   if (!sl.slot) return '';
   const [x, y, w, h] = sl.slot.map(v => (v * 100).toFixed(2) + '%'), lg = S.pemp.logo, nm = S.pemp.name;
   if (!lg && !nm) return '';
-  return `<span class="rslot${lg ? '' : ' txt'}" style="left:${x};top:${y};width:${w};height:${h}">${lg ? `<img src="${esc(lg)}" alt="">` : `<b>${esc(nm)}</b>`}</span>`;
+  return `<span class="rslot${lg ? (lightLogo(lg) ? ' dk' : '') : ' txt'}" style="left:${x};top:${y};width:${w};height:${h}">${lg ? `<img src="${esc(lg)}" alt="">` : `<b>${esc(nm)}</b>`}</span>`;
 }
 function rbtn(sid, label) {
   const x = SP[sid]; if (!x) return '';
@@ -354,11 +354,11 @@ CHG.spcap = el => { const x = spOf(el); if (!x) return; snap(); x.cap = clamp(Ma
 const imgStyle = src => src ? ` style="background-image:url('${esc(src)}')"` : '';
 function board(it, cx, cy, w, h, rz, cls, extra) {
   const {sid, k, u} = it, img = unitImg(u, sid);
-  return `<div class="bd ${cls || ''} ${stCls(u)}${dimC(u)}${img ? ' hasimg' : ''}${img && u && img === u.logo ? ' isl' : ''}" style="left:${(cx - w / 2).toFixed(1)}px;top:${(cy - h).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h}px;transform:${rz ? `rotateZ(${rz}deg) ` : ''}rotateX(-90deg)" data-act="spview" data-sid="${esc(sid)}" data-k="${k}" data-tip="${unitTip(sid, u, k)}"><div class="fr"${imgStyle(img)}><span>${extra || unitLabel(u, w < 56)}</span></div><div class="bb"></div></div>`;
+  return `<div class="bd ${cls || ''} ${stCls(u)}${dimC(u)}${img ? ' hasimg' : ''}${img && u && img === u.logo ? ' isl' + (lightLogo(img) ? ' dkp' : '') : ''}" style="left:${(cx - w / 2).toFixed(1)}px;top:${(cy - h).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h}px;transform:${rz ? `rotateZ(${rz}deg) ` : ''}rotateX(-90deg)" data-act="spview" data-sid="${esc(sid)}" data-k="${k}" data-tip="${unitTip(sid, u, k)}"><div class="fr"${imgStyle(img)}><span>${extra || unitLabel(u, w < 56)}</span></div><div class="bb"></div></div>`;
 }
 function onWall(it, x, y, w, h, rot, cls, html) {
   const {sid, k, u} = it, img = unitImg(u, sid);
-  return `<div class="ow ${cls} ${stCls(u)}${dimC(u)}${img ? ' hasimg' : ''}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform:translateZ(1.5px)${rot ? ` rotateZ(${rot}deg)` : ''}${img ? `;background-image:url('${esc(img)}')` : ''}" data-act="spview" data-sid="${esc(sid)}" data-k="${k}" data-tip="${unitTip(sid, u, k)}">${html}</div>`;
+  return `<div class="ow ${cls} ${stCls(u)}${dimC(u)}${img ? ' hasimg' + (u && img === u.logo && lightLogo(img) ? ' dkp' : '') : ''}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform:translateZ(1.5px)${rot ? ` rotateZ(${rot}deg)` : ''}${img ? `;background-image:url('${esc(img)}')` : ''}" data-act="spview" data-sid="${esc(sid)}" data-k="${k}" data-tip="${unitTip(sid, u, k)}">${html}</div>`;
 }
 /* área de estampado de cada lugar (cuánto puede crecer el logo sin invadir) y color de fondo de la prenda */
 const LOGOBOX = {pecho: [1.2, 1.62], espalta: [1.12, 1.3], espbaja: [1.1, 1.38], mangade: [1.1, 1.5], mangaiz: [1.1, 1.5], clavde: [1.14, 1.6], claviz: [1.14, 1.6], short: [1.12, 1.5], entpecho: [1.14, 1.45], entesp: [1.14, 1.45], pechera: [1.12, 1.42], xfem: [1.18, 1.58], xros: [1.18, 1.6]};
@@ -388,15 +388,23 @@ const LGI = new Map();
 let LGT = 0;
 function logoInfo(src) {
   const c = LGI.get(src); if (c) return c.done ? c : null;
-  const e = {done: false}; LGI.set(src, e);
+  const e = {done: false}; e.p = new Promise(ok => { e.ok = ok; }); LGI.set(src, e);
   const im = new Image();
   im.onload = () => {
     try { const n = 40, cv = document.createElement('canvas'); cv.width = n; cv.height = n; const g = cv.getContext('2d'), r = Math.min(n / im.naturalWidth, n / im.naturalHeight); g.drawImage(im, 0, 0, im.naturalWidth * r, im.naturalHeight * r); const p = g.getImageData(0, 0, n, n).data; let R = 0, G = 0, B = 0, A = 0; for (let i = 0; i < p.length; i += 4) { const a = p[i + 3] / 255; R += p[i] * a; G += p[i + 1] * a; B += p[i + 2] * a; A += a; } if (A > 0) e.rgb = [R / A, G / A, B / A]; } catch (err) {}
-    e.done = true; clearTimeout(LGT); LGT = setTimeout(() => { if (UI.tab === 'espacios' && $('#kitsw')) $('#kitsw').innerHTML = kitsHTML(); }, 60);
+    e.done = true; e.ok(); clearTimeout(LGT); LGT = setTimeout(logoRefresh, 60);
   };
-  im.onerror = () => { e.done = true; };
+  im.onerror = () => { e.done = true; e.ok(); };
   im.src = src; return null;
 }
+/* cuando se conoce el color de un logo nuevo, se redibuja lo que lo muestra */
+function logoRefresh() {
+  if (UI.tab === 'espacios') { if ($('#world3')) refreshSpc(true); else if ($('#kitsw')) $('#kitsw').innerHTML = kitsHTML(); }
+  else if (UI.tab === 'avance' || UI.tab === 'carpeta') renderTab();
+}
+/* logos claros (blancos) sobre los fondos blancos del 3D, las tarjetas y los ejemplos de redes: van sobre una placa oscura */
+function lightLogo(src) { return !!src && logoTone(src, ['#ffffff']) === 'k'; }
+function logoReady(src) { if (!src) return Promise.resolve(); logoInfo(src); const e = LGI.get(src); return e && e.p ? e.p : Promise.resolve(); }
 const relLum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function logoTone(src, bgs) {

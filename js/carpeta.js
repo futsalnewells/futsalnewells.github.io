@@ -67,6 +67,7 @@ async function carLogosReady(c) {
   if (!c || !c.logo) return;
   carLogo(c.logo, LOGO_BG.portada); carLogo(c.logo, LOGO_BG.caja); carLogo(c.logo);
   await Promise.all([...CLOGO.values()].map(e => e.p).filter(Boolean));
+  await logoReady(carLogo(c.logo));
 }
 
 /* ---------- páginas ---------- */
@@ -117,7 +118,7 @@ function pgFamilias(c) {
 /* redes: los tres formatos con ejemplos reales (y el logo de la empresa donde iría) */
 function credImg(src, w, h, bw, bh, slot, logo, play) {
   const r = Math.min(bw / w, bh / h), W = Math.round(w * r), H = Math.round(h * r);
-  const sl = slot && logo ? `<span class="cslot" style="left:${(slot[0] * 100).toFixed(2)}%;top:${(slot[1] * 100).toFixed(2)}%;width:${(slot[2] * 100).toFixed(2)}%;height:${(slot[3] * 100).toFixed(2)}%"><img src="${cesc(logo)}" alt=""></span>` : '';
+  const sl = slot && logo ? `<span class="cslot${lightLogo(logo) ? ' dk' : ''}" style="left:${(slot[0] * 100).toFixed(2)}%;top:${(slot[1] * 100).toFixed(2)}%;width:${(slot[2] * 100).toFixed(2)}%;height:${(slot[3] * 100).toFixed(2)}%"><img src="${cesc(logo)}" alt=""></span>` : '';
   return `<span class="cimg" style="width:${W}px;height:${H}px"><img src="${src}" alt="" style="width:${W}px;height:${H}px">${sl}${play ? '<i class="cplay"></i>' : ''}</span>`;
 }
 function pgRedes(c) {
