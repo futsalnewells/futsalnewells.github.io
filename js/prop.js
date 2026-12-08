@@ -88,7 +88,7 @@ function openSpot(sid, k) {
 <div class="spot"><figure>${src ? `<img src="${esc(src)}" alt="">` : ''}<figcaption>Foto real, editada para mostrar el espacio</figcaption></figure>
 <div><p class="spst" style="--c:${u.st === 'cl' ? PCOL.cerrado : PCOL[u.prob] || PCOL.media}">${u.st === 'cl' ? 'Cerrado' : 'En negociación · probabilidad ' + PROB_N[u.prob || 'media'].toLowerCase()}</p>
 <h4>${esc(u.who)}</h4>${u.by ? `<p class="hint">${u.st === 'cl' ? 'Lo acercó' : 'La busca'} ${esc(u.by)}</p>` : ''}
-${img ? `<div class="spimg"><img src="${esc(img)}" alt="Diseño de ${esc(u.who)}"></div>` : '<p class="hint">Todavía no cargó su diseño.</p>'}
+${img ? `<div class="spimg${img === u.logo && lightLogo(img) ? ' dk' : ''}"><img src="${esc(img)}" alt="Diseño de ${esc(u.who)}"></div>` : '<p class="hint">Todavía no cargó su diseño.</p>'}
 <p class="hint">${esc(mDet(sid))}</p>${d ? `<button class="btn" data-act="empedit" data-id="${esc(d.id)}">Ver la empresa</button>` : ''}</div></div>`, 'wide');
 }
 
@@ -110,7 +110,7 @@ function drawerHTML() {
   return `<div class="pdmini"><button class="pdm" data-act="pdopen" aria-label="Ver las propuestas"><b>${de ? 'Espacios de ' + esc(emp.name) : 'Propuestas'}</b><span>${nf.format(tot)} ${tot === 1 ? 'espacio' : 'espacios'}${emp.name && !de ? ' · ' + esc(emp.name) : ''}</span><i aria-hidden="true">▲</i></button>${de ? `<button class="btn red" data-act="desave">Guardar</button>` : `<button class="btn red" data-act="pgo" ${tot ? '' : 'disabled'}>Avanzar →</button>`}</div>
 <div class="pdh"><h3>${de ? 'Espacios de ' + esc(emp.name) : 'Propuestas'}</h3><button class="ib pdx" data-act="pdclose" aria-label="Achicar el panel" title="Achicar">▼</button><button class="ib pdt" data-act="pdtog" aria-label="Ocultar el panel" title="Ocultar el panel">→</button></div>
 ${de ? '' : `<label class="fl pfor">Para<input data-in="pempname" value="${esc(emp.name)}" maxlength="80" placeholder="Nombre de la empresa o la familia" autocomplete="off"></label>`}
-<div class="dzs"><button class="dz${logo ? ' on' : ''}" data-act="pempimg" data-k="logo">${logo ? `<img src="${esc(logo)}" alt="Logo">` : '<b>+</b>'}<span>Logo</span></button><button class="dz wide${cart ? ' on' : ''}" data-act="pempimg" data-k="cartel">${cart ? `<img src="${esc(cart)}" alt="Cartel">` : '<b>+</b>'}<span>Cartel 4×1</span></button></div>
+<div class="dzs"><button class="dz${logo ? ' on' : ''}" data-act="pempimg" data-k="logo">${logo ? `<img${lightLogo(logo) ? ' class="dk"' : ''} src="${esc(logo)}" alt="Logo">` : '<b>+</b>'}<span>Logo</span></button><button class="dz wide${cart ? ' on' : ''}" data-act="pempimg" data-k="cartel">${cart ? `<img src="${esc(cart)}" alt="Cartel">` : '<b>+</b>'}<span>Cartel 4×1</span></button></div>
 <p class="hint pdhint">Se ven puestos en lo que vas eligiendo.</p>
 <div class="pblks">${blocks || '<div class="pblk" data-pi="0"><ul class="pits"><li class="pempty">Tocá un cartel, una bandera o la camiseta para empezar una propuesta.</li></ul></div>'}</div>
 ${de ? `<div class="pdf"><button class="btn" data-act="decancel">Cancelar</button><button class="btn red" data-act="desave">Guardar en ${esc(emp.name)}</button></div>`

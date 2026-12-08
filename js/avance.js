@@ -177,7 +177,7 @@ function empForm(d, isNew) {
 ${sem ? `<label class="fl">Cantidad de abonos<input name="cant" type="number" min="1" max="999" value="${d.cant || 1}"></label>` : ''}</div>
 <label class="fl">${d.prob === 'cerrado' ? 'Quién la acercó' : 'Quién la está buscando'}<input name="quien" value="${esc(d.quien)}" maxlength="40" list="dl-quien" autocomplete="off" placeholder="Nombre"><datalist id="dl-quien">${quienes().map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
 <div class="fl"><span>Diseño, para verlo en el estadio 3D <small class="hint">(opcional)</small></span><div class="dzs">
-<button type="button" class="dz${d.logo ? ' on' : ''}" data-act="empimg" data-k="logo">${d.logo ? `<img src="${esc(d.logo)}" alt="Logo">` : '<b>+</b>'}<span>Logo</span></button>
+<button type="button" class="dz${d.logo ? ' on' : ''}" data-act="empimg" data-k="logo">${d.logo ? `<img${lightLogo(d.logo) ? ' class="dk"' : ''} src="${esc(d.logo)}" alt="Logo">` : '<b>+</b>'}<span>Logo</span></button>
 <button type="button" class="dz wide${d.cartel ? ' on' : ''}" data-act="empimg" data-k="cartel">${d.cartel ? `<img src="${esc(d.cartel)}" alt="Cartel">` : '<b>+</b>'}<span>Cartel 4×1</span></button></div></div>
 <p class="hint">Espacios: ${sp.length ? sp.join(', ') : 'se asignan solos según el nivel'}. <button type="button" class="lnk" data-act="empver">${sp.length ? 'Verlos o cambiarlos en el estadio' : 'Elegirlos en el estadio'}</button></p>
 <div class="mf">${isNew ? '' : '<button type="button" class="btn ghost danger" data-act="empdel">Eliminar</button>'}<span class="fgap"></span><button type="button" class="btn" data-act="closeModal">Cancelar</button><button type="submit" class="btn red" data-act="empsave">Guardar</button></div>

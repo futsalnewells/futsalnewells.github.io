@@ -150,14 +150,14 @@ function carPages(c) {
 
 /* ---------- pantalla ---------- */
 function cRow(c) {
-  return `<div class="crow panel"><button class="cmain" data-act="copen" data-id="${c.id}">${c.logo ? `<img class="clg" src="${cesc(carLogo(c.logo) || c.logo)}" alt="">` : `<span class="clg ini" aria-hidden="true">${cesc(initials(c.emp || '?'))}</span>`}<span class="cn"><b>${cesc(c.emp || 'Sin nombre')}</b><small>${cesc(preciosTxt(c))}</small></span><span class="cq">${c.quien ? 'La acerca ' + cesc(c.quien) : ''}<small>${fdate(c.ts)}</small></span></button><button class="btn sm" data-act="cpdf" data-id="${c.id}">Descargar PDF</button></div>`;
+  return `<div class="crow panel"><button class="cmain" data-act="copen" data-id="${c.id}">${c.logo ? `<img class="clg${lightLogo(carLogo(c.logo) || c.logo) ? ' dk' : ''}" src="${cesc(carLogo(c.logo) || c.logo)}" alt="">` : `<span class="clg ini" aria-hidden="true">${cesc(initials(c.emp || '?'))}</span>`}<span class="cn"><b>${cesc(c.emp || 'Sin nombre')}</b><small>${cesc(preciosTxt(c))}</small></span><span class="cq">${c.quien ? 'La acerca ' + cesc(c.quien) : ''}<small>${fdate(c.ts)}</small></span></button><button class="btn sm" data-act="cpdf" data-id="${c.id}">Descargar PDF</button></div>`;
 }
 function carListHTML() {
   return `<section class="ctop"><div><h2 class="ctit">Carpetas</h2><p class="hint">Las que armás en Espacios con <b>Avanzar</b> quedan guardadas acá. Abrí una para cambiarla o bajarla en PDF.</p></div><button class="btn red cnew" data-act="cnew"><span aria-hidden="true">+</span> Nueva carpeta</button></section>
 ${S.carps.length ? `<div class="clist">${S.carps.map(cRow).join('')}</div>` : '<div class="cempty panel"><b>Todavía no hay carpetas.</b><span>Tocá <b>Nueva carpeta</b>, o elegí espacios con la empresa en <b>Espacios</b> y después <b>Avanzar</b>.</span></div>'}`;
 }
 function cdz(act, v, label, k, rm) {
-  return `<div class="cdzw"><button type="button" class="dz${v ? ' on' : ''}" data-act="${act}"${k ? ` data-k="${k}"` : ''}>${v ? `<img src="${cesc(v)}" alt="">` : '<b aria-hidden="true">+</b>'}<span>${label}</span></button>${v && rm !== false ? `<button type="button" class="lnk" data-act="${act}x"${k ? ` data-k="${k}"` : ''}>Quitar</button>` : ''}</div>`;
+  return `<div class="cdzw"><button type="button" class="dz${v ? ' on' : ''}" data-act="${act}"${k ? ` data-k="${k}"` : ''}>${v ? `<img${lightLogo(v) ? ' class="dk"' : ''} src="${cesc(v)}" alt="">` : '<b aria-hidden="true">+</b>'}<span>${label}</span></button>${v && rm !== false ? `<button type="button" class="lnk" data-act="${act}x"${k ? ` data-k="${k}"` : ''}>Quitar</button>` : ''}</div>`;
 }
 function cPropHTML(p, i) {
   const its = propIts(p), L = niv(p.lvl), per = perOf(p);
