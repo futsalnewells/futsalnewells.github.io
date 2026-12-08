@@ -33,6 +33,7 @@ p.acc{margin:8px 0 0}
 .nimp{width:100%;font:12px/1.35 ui-monospace,monospace;background:#0b0b0d;color:#d8d6d0;border:1px solid var(--line2);border-radius:10px;padding:10px;resize:vertical}
 /* modo invitado: solo Espacios */
 body.guest .tab[data-tab=avance],body.guest .tab[data-tab=carpeta]{display:none}
+body.guest .bd.st-rs .fr span,body.guest .div3.st-rs span,body.guest .tan3.st-rs span,body.guest .flag3.st-rs span{font-size:9px;letter-spacing:.04em;word-break:normal}
 .gor{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--mute);font-size:13px}
 .gor::before,.gor::after{content:"";flex:1;height:1px;background:var(--line2)}
 .gform .req{color:var(--red)}
