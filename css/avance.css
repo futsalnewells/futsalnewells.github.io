@@ -350,3 +350,7 @@
   .rdots button[aria-current=true]{width:22px}
   .pjq .ib,.pjq button{min-width:40px;min-height:40px}
 }
+/* logos claros: placa oscura donde el fondo es blanco */
+.bd.hasimg.dkp .fr,.ow.hasimg.dkp{background-color:#141417!important}
+.rslot.dk{background:#141417}
+.emp .elogo.dk{background:#141417}
