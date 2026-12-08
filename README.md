@@ -8,7 +8,7 @@ App del equipo que sale a buscar ingresos para el futsal de Newell's, con el lem
 
 ## Usarla
 
-- Dirección: **https://facuysasa.github.io/futsal-newells/** (compu o celular).
+- Dirección: **https://futsalnewells.github.io/** (compu o celular).
 - Se entra con una cuenta de Google. Todos ven lo mismo al instante.
 - Para instalarla en el celular: en Chrome, menú ⋮ → **Instalar app** (o **Agregar a la pantalla principal**). En iPhone, Safari → Compartir → **Agregar a inicio**.
 
@@ -24,7 +24,7 @@ La primera vez que entra quien administra, la app ofrece **importar los datos**:
 ## Costo: cero
 
 - **Firebase, plan Spark:** gratis y sin tarjeta. Alcanza de sobra para el equipo (1 GiB guardado, 50.000 lecturas y 20.000 escrituras por día). Si alguna vez se pasara del límite, la app deja de guardar hasta el día siguiente: no cobra. **No pasar nunca al plan Blaze.**
-- **GitHub Pages:** gratis con el repositorio público. El código es público; los datos no: quedan en Firebase y solo los ve quien tiene acceso.
+- **GitHub Pages:** gratis con el repositorio público (organización gratuita futsalnewells). El código es público; los datos no: quedan en Firebase y solo los ve quien tiene acceso.
 
 ## Cómo se guardan los datos (Firestore)
 
