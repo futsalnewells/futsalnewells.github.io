@@ -1,0 +1,141 @@
+/* ===== CARPETA: lista, editor y vista previa ===== */
+.ctop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ctit{margin:0 0 6px;font:800 32px/1 var(--f1);letter-spacing:.03em;text-transform:uppercase}
+.ctop .hint{margin:0;max-width:62ch}
+.cnew{min-height:44px;font-size:15px;padding:0 18px}
+.cnew span{font-size:20px;line-height:1}
+.clist{display:grid;gap:10px}
+.crow{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:16px}
+.cmain{flex:1;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:4px;color:var(--ink);border-radius:12px;min-width:0}
+.cmain:hover .cn b{text-decoration:underline;text-underline-offset:3px}
+.clg{width:56px;height:56px;border-radius:12px;background:#fff;object-fit:contain;padding:4px;display:block}
+.clg.ini{display:grid;place-items:center;background:var(--p3);color:var(--ink);font:800 21px/1 var(--f1);padding:0}
+.cn{display:grid;gap:4px;min-width:0}
+.cn b{font:800 25px/1.05 var(--f1);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn small{font-size:14px;color:var(--mute)}
+.cq{display:grid;gap:4px;text-align:right;font-size:14px;color:var(--ink)}
+.cq small{color:var(--dim);font-size:13px}
+.cempty{padding:22px 24px;display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.cempty b{color:var(--ink)}
+.cempty>b:first-child{font-size:18px}
+@media (max-width:640px){.cmain{grid-template-columns:44px minmax(0,1fr);flex:1 1 100%}.cq{display:none}.clg{width:44px;height:44px}.crow{flex-wrap:wrap;padding-bottom:12px}.crow>.btn{margin-left:62px}.cn b{white-space:normal}}
+/* editor */
+.cedtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ced{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1000px){.ced{grid-template-columns:1fr}}
+.cform{padding:16px;display:grid;gap:12px;position:sticky;top:78px;max-height:calc(100vh - 92px);overflow:auto}
+@media (max-width:1000px){.cform{position:static;max-height:none}}
+.cform .fl>span{color:var(--mute)}
+.cform .dz{width:120px;height:84px}
+.cform .dz img{max-height:44px}
+.cdzw{display:grid;gap:4px;justify-items:start}
+.csec{margin:10px 0 0;font:800 17px/1 var(--f1);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cform .hint{margin:-4px 0 0}
+.cpr{background:var(--p2);border:1px solid var(--line2);border-radius:14px;padding:9px;display:grid;gap:8px}
+.cprh{display:flex;align-items:center;gap:6px}
+.cpn{flex:1;font:800 18px/1 var(--f1)!important;letter-spacing:.03em;text-transform:uppercase;background:none!important;border-color:transparent!important;padding:5px 6px!important;min-width:0;color:var(--ink)}
+.cpn:hover,.cpn:focus{border-color:var(--line2)!important}
+.cnv{font:700 11px/1 var(--f2);letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:999px;padding:5px 8px;flex:none}
+.cprh .ib{width:30px;height:30px;font-size:17px;flex:none}
+.cits{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cits li{display:flex;align-items:center;gap:8px;background:var(--p3);border-radius:10px;padding:4px;font-size:13.5px}
+.cits li img,.cits li>i{width:46px;height:34px;border-radius:6px;object-fit:cover;flex:none;background:var(--p4)}
+.cits li span{flex:1;line-height:1.2}
+.cits li em{font-style:normal;color:var(--red2);font-weight:700}
+.cits li .ib{width:28px;height:28px;font-size:15px;flex:none}
+.cits li.none{color:var(--dim);padding:9px;justify-content:center;background:none;border:1px dashed var(--line2)}
+.cpra{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px}
+.cpra select{min-width:0;width:100%}
+@media (max-width:460px){.cpra{grid-template-columns:1fr}}
+.cpra2{display:flex;gap:8px;flex-wrap:wrap}
+.copts{display:grid;gap:6px}
+.copt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--p2);cursor:pointer}
+.copt:hover{border-color:var(--line2)}
+.copt input{margin:2px 0 0;accent-color:var(--red);width:18px;height:18px;flex:none}
+.copt span{display:grid;gap:2px}
+.copt b{font-size:15px;color:var(--ink)}
+.copt small{font-size:12.5px;color:var(--mute);line-height:1.3}
+.copt:has(input:checked){border-color:rgba(227,32,43,.55);background:rgba(227,32,43,.08)}
+/* vista previa: cada página de 1600 x 900 achicada al ancho de la columna */
+.cprevw{display:grid;gap:10px;min-width:0}
+.cprevh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 2px}
+.cprevh b{font:800 20px/1 var(--f1);letter-spacing:.05em;text-transform:uppercase}
+.cprevh span{font-size:13px;color:var(--mute)}
+.cprev.cdoc{display:grid;gap:14px;background:none}
+.cpw{border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);background:#000}
+.pdfhost.cdoc{width:1600px;height:900px;background:#000}
+/* nueva carpeta */
+.cnk{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.cnk legend{font-size:13px;color:var(--mute);margin-bottom:6px;padding:0}
+.cnr{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--p2);cursor:pointer}
+.cnr:has(input:checked){border-color:rgba(227,32,43,.6);background:rgba(227,32,43,.08)}
+.cnr input{margin:2px 0 0;accent-color:var(--red);width:18px;height:18px;flex:none}
+.cnr span{display:grid;gap:3px}
+.cnr b{font-size:15px}
+.cnr small{font-size:13px;color:var(--mute)}
+.cnl{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px 4px 34px}
+.cnl label{position:relative;display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--p2);cursor:pointer}
+.cnl input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.cnl label:has(input:checked){background:var(--red);border-color:var(--red);color:#fff}
+.cnl label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+
+/* ===== páginas que arma la app, con el diseño de la carpeta estándar ===== */
+/* lo que la app define para sus propias pantallas no tiene que entrar en las páginas */
+.cdoc{font-size:16px;line-height:normal}
+.cdoc .tl{color:#fff;font:400 16px/normal var(--text);letter-spacing:normal;text-transform:none;margin-bottom:0}
+.cdoc .sh{display:block;padding:0}
+.cdoc img.ph{font:inherit;letter-spacing:normal;text-transform:none}
+.cdoc .p1 .tit.conpara{margin-bottom:192px}
+.cdoc .p1 .tit.conpara h1{font-size:90px}
+.cdoc .p1 .para{margin:30px 0 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cdoc .p1 .para span{font:600 16px/1.2 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.cdoc .p1 .para i{display:flex;align-items:center;justify-content:flex-start;height:92px;max-width:360px}
+.cdoc .p1 .para i img{height:80px;width:auto;max-width:360px;object-fit:contain}
+.cdoc .p1 .para b{font:800 40px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.cdoc .pp .t1{font-size:74px}
+.cdoc .ppw{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:44px;margin-top:28px;align-items:start}
+.cdoc .ppg{display:grid;gap:18px 22px}
+.cdoc .ppg.g1{grid-template-columns:minmax(0,600px)}
+.cdoc .ppg.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cdoc .ppg.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cdoc .ppg.g4,.cdoc .ppg.g8{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 18px}
+.cdoc .ppg .esp img,.cdoc .ppg .noimg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%;background:#151515;border-radius:0}
+.cdoc .ppg.g4 .esp h4,.cdoc .ppg.g8 .esp h4{font-size:22px}
+.cdoc .ppg.g4 .esp p{font-size:15px}
+.cdoc .ppg.g8 .esp p{display:none}
+.cdoc .ppg .esp h4 em{font-style:normal;color:#ff5a61}
+.cdoc .pbox{background:#121212;border-top:6px solid var(--rojo);padding:24px 26px 28px}
+.cdoc .pbox .plg{display:flex;align-items:center;justify-content:flex-start;height:88px;margin-bottom:22px}
+.cdoc .pbox .plg img{height:76px;width:auto;max-width:100%;object-fit:contain}
+.cdoc .pbox .k{display:block;font:700 15px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#ff5a61;margin-bottom:14px}
+.cdoc .pbox ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cdoc .pbox li{position:relative;padding-left:18px;font:500 19px/1.3 var(--text);color:#fff}
+.cdoc .pbox li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:var(--rojo)}
+.cdoc .pbox .pr{margin-top:24px;padding-top:22px;border-top:1px solid var(--linea)}
+.cdoc .pbox .pr b{display:block;font:900 60px/.9 var(--disp);letter-spacing:.005em;color:#fff}
+.cdoc .pbox .pr small{display:block;margin-top:10px;font:500 17px/1.3 var(--text);color:var(--tx2)}
+.cdoc .pbox.sig{background:none;border-top-color:var(--linea)}
+.cdoc .p9 .niv{display:flex;flex-direction:column;align-items:flex-start}
+.cdoc .p9 .niv>img,.cdoc .p9 .niv>dl{align-self:stretch}
+.cdoc .p9 .niv .npr{margin-top:auto;padding-top:16px}
+.cdoc .npr{margin:16px 0 0;font:900 40px/1 var(--disp);letter-spacing:.005em;color:#fff}
+.cdoc .npr small{margin-left:8px;font:500 16px/1 var(--text);color:var(--tx3);letter-spacing:0}
+.cdoc .redes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.cdoc .redes img{width:100%;aspect-ratio:4/3;object-fit:cover}
+/* el PDF (html2canvas) no dibuja bien el lema como inline-flex ni su sombra interior: flex de ancho justo y el filete con un borde */
+/* el lema del encabezado de la app (.lema) no tiene que pintar el de la carpeta */
+.cdoc .lema{display:flex;width:max-content;background:none;border-radius:0;padding:0;font-style:normal;color:#fff}
+.cdoc .lema .n{box-shadow:none;border:.075em solid var(--rojo);padding:.225em .405em .165em}
+.cdoc .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:26px}
+.cdoc .rbox{height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0e0e0e}
+.cdoc .cimg{position:relative;display:block}
+.cdoc .cimg>img{display:block}
+.cdoc .cslot{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:4px;padding:2px 6px}
+.cdoc .cslot img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.cdoc .cplay{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(0,0,0,.5);border:3px solid #fff}
+.cdoc .cplay::after{content:"";position:absolute;left:17px;top:12px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.cdoc .rcp{margin:8px 0 0;font:500 14px/1.3 var(--text);color:var(--tx3)}
+.cdoc .rtg{display:inline-block;margin-top:14px;font:700 13px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--rojo);padding:5px 9px}
+.cdoc .rtg.b{background:#fff;color:#000}
+.cdoc .rcol h3{margin:10px 0 0;font:900 40px/.95 var(--disp);text-transform:uppercase}
+.cdoc .rcol .d{margin:8px 0 0;font:400 18px/1.35 var(--text);color:var(--tx2)}
